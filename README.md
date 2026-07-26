@@ -4,7 +4,7 @@ A flashcard app for studying Hebrew vocabulary, organised by the Citizen Café
 curriculum: **tier → level → content pack**. Pick a combination, then flip
 between the Hebrew prompt and the English answer.
 
-**Live:** _(add your Vercel URL)_
+**Live:** https://vocabulary-app-sooty-psi.vercel.app
 
 Built with Next.js 16 (App Router), TypeScript, Tailwind CSS v4, Prisma and
 PostgreSQL on Neon.
