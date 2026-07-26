@@ -14,7 +14,9 @@
   --color-cream: #faf6f0;
   --color-surface: #ffffff;
   --color-line: #e8e0d5;
-  --color-accent: #f5c518;
+  /* Taken from the Citizen Café wordmark itself, so the accent and the logo
+     are literally the same yellow rather than an approximation. */
+  --color-accent: #ffe300;
 
   --font-sans: var(--font-hebrew-sans);
 }

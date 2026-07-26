@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { StudySession } from "@/components/flashcards/StudySession";
 import { getTaxonomy } from "@/lib/services/taxonomy.service";
 
@@ -16,10 +17,18 @@ export default async function HomePage() {
   return (
     <main className="mx-auto w-full max-w-2xl flex-1 px-5 py-10 sm:py-16">
       <header className="mb-10">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-ink-soft">
-          Citizen Café
-        </p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+        {/* The official wordmark. Explicit width/height come from the SVG's own
+            viewBox so the browser reserves the right space and nothing shifts
+            as it loads; the classes then scale it responsively. */}
+        <Image
+          src="/cc-logo.svg"
+          alt="Citizen Café Tel Aviv"
+          width={210}
+          height={30}
+          priority
+          className="h-6 w-auto sm:h-7"
+        />
+        <h1 className="mt-7 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
           Hebrew Flashcards
         </h1>
         <p className="mt-3 text-ink-soft">
