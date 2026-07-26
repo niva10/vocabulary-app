@@ -1,26 +1,25 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/*
+ * Design tokens. Tailwind v4 is CSS-first — this @theme block *is* the config,
+ * which is why there is no tailwind.config.ts. Every colour in the UI comes
+ * from here, so no component hardcodes a hex value.
+ *
+ * The one exception is a level's own colour (Red, Turquoise, Indigo…): that is
+ * curriculum data, it lives in the database, and it arrives as an inline style.
+ */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-ink: #241c15;
+  --color-ink-soft: #6b6158;
+  --color-cream: #faf6f0;
+  --color-surface: #ffffff;
+  --color-line: #e8e0d5;
+  --color-accent: #f5c518;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-hebrew-sans);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-cream);
+  color: var(--color-ink);
 }
