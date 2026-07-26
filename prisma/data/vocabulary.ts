@@ -1,0 +1,431 @@
+/**
+ * The words themselves — one entry per leaf node of the taxonomy.
+ *
+ * A leaf node is either a level with no content packs (`type: null`) or a
+ * level + pack pair. Every `level` / `type` slug here must exist in
+ * `taxonomy.ts`; the seed script fails loudly if one doesn't.
+ *
+ * Hebrew is written with nikud (vowel points) so learners can read words they
+ * have not met before. Difficulty deliberately scales across the tiers:
+ * Foundation is concrete and high-frequency, Flow is everyday conversation,
+ * Freedom is idiomatic, abstract and register-aware.
+ */
+
+export interface PairSeed {
+  hebrew: string;
+  english: string;
+}
+
+export interface LeafSeed {
+  level: string;
+  /** `null` for levels that are a single content set. */
+  type: string | null;
+  /** A short note on the pack's theme. Not persisted — it documents this file. */
+  theme: string;
+  pairs: PairSeed[];
+}
+
+export const VOCABULARY: LeafSeed[] = [
+  // ── Foundation ────────────────────────────────────────────────────────────
+  {
+    level: "red",
+    type: null,
+    theme: "Greetings and courtesy",
+    pairs: [
+      { hebrew: "שָׁלוֹם", english: "Hello / Peace" },
+      { hebrew: "תּוֹדָה", english: "Thank you" },
+      { hebrew: "בְּבַקָּשָׁה", english: "Please / You're welcome" },
+      { hebrew: "בֹּקֶר טוֹב", english: "Good morning" },
+      { hebrew: "לַיְלָה טוֹב", english: "Good night" },
+      { hebrew: "מַה שְׁלוֹמְךָ?", english: "How are you?" },
+      { hebrew: "נָעִים מְאֹד", english: "Nice to meet you" },
+      { hebrew: "לְהִתְרָאוֹת", english: "Goodbye / See you" },
+      { hebrew: "סְלִיחָה", english: "Excuse me / Sorry" },
+      { hebrew: "כֵּן / לֹא", english: "Yes / No" },
+    ],
+  },
+  {
+    level: "orange",
+    type: null,
+    theme: "Numbers and time",
+    pairs: [
+      { hebrew: "אֶחָד", english: "One" },
+      { hebrew: "שְׁנַיִם", english: "Two" },
+      { hebrew: "שָׁלוֹשׁ", english: "Three" },
+      { hebrew: "עֶשֶׂר", english: "Ten" },
+      { hebrew: "הַיּוֹם", english: "Today" },
+      { hebrew: "מָחָר", english: "Tomorrow" },
+      { hebrew: "אֶתְמוֹל", english: "Yesterday" },
+      { hebrew: "שָׁעָה", english: "Hour" },
+      { hebrew: "שָׁבוּעַ", english: "Week" },
+      { hebrew: "שָׁנָה", english: "Year" },
+    ],
+  },
+  {
+    level: "pink",
+    type: null,
+    theme: "Family and people",
+    pairs: [
+      { hebrew: "אִמָּא", english: "Mom" },
+      { hebrew: "אַבָּא", english: "Dad" },
+      { hebrew: "אָח", english: "Brother" },
+      { hebrew: "אָחוֹת", english: "Sister" },
+      { hebrew: "יֶלֶד", english: "Boy / Child" },
+      { hebrew: "יַלְדָּה", english: "Girl" },
+      { hebrew: "חָבֵר", english: "Friend" },
+      { hebrew: "מִשְׁפָּחָה", english: "Family" },
+      { hebrew: "אִישׁ", english: "Man" },
+      { hebrew: "אִשָּׁה", english: "Woman" },
+    ],
+  },
+  {
+    level: "yellow",
+    type: null,
+    theme: "Food and drink",
+    pairs: [
+      { hebrew: "לֶחֶם", english: "Bread" },
+      { hebrew: "מַיִם", english: "Water" },
+      { hebrew: "חָלָב", english: "Milk" },
+      { hebrew: "קָפֶה", english: "Coffee" },
+      { hebrew: "בֵּיצָה", english: "Egg" },
+      { hebrew: "גְּבִינָה", english: "Cheese" },
+      { hebrew: "תַּפּוּחַ", english: "Apple" },
+      { hebrew: "אֹכֶל", english: "Food" },
+      { hebrew: "לֶאֱכוֹל", english: "To eat" },
+      { hebrew: "לִשְׁתּוֹת", english: "To drink" },
+    ],
+  },
+
+  // ── Flow ──────────────────────────────────────────────────────────────────
+  {
+    level: "light-blue",
+    type: null,
+    theme: "Everyday verbs",
+    pairs: [
+      { hebrew: "לָלֶכֶת", english: "To go / walk" },
+      { hebrew: "לָבוֹא", english: "To come" },
+      { hebrew: "לִרְאוֹת", english: "To see" },
+      { hebrew: "לִשְׁמוֹעַ", english: "To hear" },
+      { hebrew: "לְדַבֵּר", english: "To speak" },
+      { hebrew: "לִכְתּוֹב", english: "To write" },
+      { hebrew: "לִקְרוֹא", english: "To read / call" },
+      { hebrew: "לַעֲבוֹד", english: "To work" },
+      { hebrew: "לָשֶׁבֶת", english: "To sit" },
+      { hebrew: "לָקוּם", english: "To get up" },
+    ],
+  },
+  {
+    level: "blue",
+    type: null,
+    theme: "Home and objects",
+    pairs: [
+      { hebrew: "בַּיִת", english: "House" },
+      { hebrew: "דֶּלֶת", english: "Door" },
+      { hebrew: "חַלּוֹן", english: "Window" },
+      { hebrew: "שֻׁלְחָן", english: "Table" },
+      { hebrew: "כִּסֵּא", english: "Chair" },
+      { hebrew: "מִטָּה", english: "Bed" },
+      { hebrew: "מַפְתֵּחַ", english: "Key" },
+      { hebrew: "מִטְבָּח", english: "Kitchen" },
+      { hebrew: "חֶדֶר", english: "Room" },
+      { hebrew: "אָרוֹן", english: "Closet" },
+    ],
+  },
+  {
+    level: "lime",
+    type: null,
+    theme: "Places and directions",
+    pairs: [
+      { hebrew: "רְחוֹב", english: "Street" },
+      { hebrew: "עִיר", english: "City" },
+      { hebrew: "יָמִינָה", english: "To the right" },
+      { hebrew: "שְׂמֹאלָה", english: "To the left" },
+      { hebrew: "יָשָׁר", english: "Straight ahead" },
+      { hebrew: "קָרוֹב", english: "Near" },
+      { hebrew: "רָחוֹק", english: "Far" },
+      { hebrew: "כְּנִיסָה", english: "Entrance" },
+      { hebrew: "יְצִיאָה", english: "Exit" },
+      { hebrew: "תַּחֲנָה", english: "Station" },
+    ],
+  },
+  {
+    level: "green",
+    type: null,
+    theme: "Feelings and opinions",
+    pairs: [
+      { hebrew: "שָׂמֵחַ", english: "Happy" },
+      { hebrew: "עָצוּב", english: "Sad" },
+      { hebrew: "עָיֵף", english: "Tired" },
+      { hebrew: "כּוֹעֵס", english: "Angry" },
+      { hebrew: "מְעַנְיֵן", english: "Interesting" },
+      { hebrew: "מְשַׁעֲמֵם", english: "Boring" },
+      { hebrew: "לְהַאֲמִין", english: "To believe" },
+      { hebrew: "לְקַוּוֹת", english: "To hope" },
+      { hebrew: "דֵּעָה", english: "Opinion" },
+      { hebrew: "לְהַסְכִּים", english: "To agree" },
+    ],
+  },
+
+  // ── Freedom · Dark Green ──────────────────────────────────────────────────
+  {
+    level: "dark-green",
+    type: "pack-1",
+    theme: "Work and career",
+    pairs: [
+      { hebrew: "עֲבוֹדָה", english: "Work / Job" },
+      { hebrew: "מִשְׂרָה", english: "Position / Post" },
+      { hebrew: "מַשְׂכּוֹרֶת", english: "Salary" },
+      { hebrew: "מְנַהֵל", english: "Manager" },
+      { hebrew: "עוֹבֵד", english: "Employee" },
+      { hebrew: "רֵאָיוֹן עֲבוֹדָה", english: "Job interview" },
+      { hebrew: "קוֹרוֹת חַיִּים", english: "CV / Résumé" },
+      { hebrew: "פְּגִישָׁה", english: "Meeting" },
+      { hebrew: "מוּעֲמָד", english: "Candidate" },
+      { hebrew: "לְקַדֵּם", english: "To promote / advance" },
+    ],
+  },
+  {
+    level: "dark-green",
+    type: "pack-2",
+    theme: "Health and the body",
+    pairs: [
+      { hebrew: "בְּרִיאוּת", english: "Health" },
+      { hebrew: "רוֹפֵא", english: "Doctor" },
+      { hebrew: "כְּאֵב", english: "Pain" },
+      { hebrew: "תְּרוּפָה", english: "Medicine" },
+      { hebrew: "חוֹלֶה", english: "Sick / Patient" },
+      { hebrew: "לְהַחְלִים", english: "To recover" },
+      { hebrew: "נְשִׁימָה", english: "Breath" },
+      { hebrew: "לֵב", english: "Heart" },
+      { hebrew: "טִפּוּל", english: "Treatment" },
+      { hebrew: "בֵּית חוֹלִים", english: "Hospital" },
+    ],
+  },
+  {
+    level: "dark-green",
+    type: "pack-3",
+    theme: "Travel and transport",
+    pairs: [
+      { hebrew: "נְסִיעָה", english: "Trip / Ride" },
+      { hebrew: "טִיסָה", english: "Flight" },
+      { hebrew: "מִזְוָדָה", english: "Suitcase" },
+      { hebrew: "דַּרְכּוֹן", english: "Passport" },
+      { hebrew: "כַּרְטִיס", english: "Ticket" },
+      { hebrew: "רַכֶּבֶת", english: "Train" },
+      { hebrew: "נֶהָג", english: "Driver" },
+      { hebrew: "מַסְלוּל", english: "Route" },
+      { hebrew: "לְהַזְמִין", english: "To book / order" },
+      { hebrew: "שְׂדֵה תְּעוּפָה", english: "Airport" },
+    ],
+  },
+  {
+    level: "dark-green",
+    type: "pack-4",
+    theme: "Money and shopping",
+    pairs: [
+      { hebrew: "כֶּסֶף", english: "Money" },
+      { hebrew: "מְחִיר", english: "Price" },
+      { hebrew: "הַנָּחָה", english: "Discount" },
+      { hebrew: "חֶשְׁבּוֹן", english: "Bill / Account" },
+      { hebrew: "לְשַׁלֵּם", english: "To pay" },
+      { hebrew: "קַבָּלָה", english: "Receipt" },
+      { hebrew: "זוֹל", english: "Cheap" },
+      { hebrew: "יָקָר", english: "Expensive" },
+      { hebrew: "לְהַחְלִיף", english: "To exchange" },
+      { hebrew: "חֲנוּת", english: "Shop" },
+    ],
+  },
+
+  // ── Freedom · Turquoise ───────────────────────────────────────────────────
+  {
+    level: "turquoise",
+    type: "pack-1",
+    theme: "Nature and weather",
+    pairs: [
+      { hebrew: "מֶזֶג אֲוִיר", english: "Weather" },
+      { hebrew: "גֶּשֶׁם", english: "Rain" },
+      { hebrew: "שֶׁמֶשׁ", english: "Sun" },
+      { hebrew: "רוּחַ", english: "Wind / Spirit" },
+      { hebrew: "עָנָן", english: "Cloud" },
+      { hebrew: "יָם", english: "Sea" },
+      { hebrew: "הַר", english: "Mountain" },
+      { hebrew: "מִדְבָּר", english: "Desert" },
+      { hebrew: "עֵץ", english: "Tree" },
+      { hebrew: "סְעָרָה", english: "Storm" },
+    ],
+  },
+  {
+    level: "turquoise",
+    type: "pack-2",
+    theme: "Education and learning",
+    pairs: [
+      { hebrew: "לִלְמוֹד", english: "To study / learn" },
+      { hebrew: "מוֹרֶה", english: "Teacher" },
+      { hebrew: "תַּלְמִיד", english: "Pupil" },
+      { hebrew: "אוּנִיבֶרְסִיטָה", english: "University" },
+      { hebrew: "מִבְחָן", english: "Exam" },
+      { hebrew: "שִׁעוּר", english: "Lesson" },
+      { hebrew: "יֶדַע", english: "Knowledge" },
+      { hebrew: "מֶחְקָר", english: "Research" },
+      { hebrew: "הַרְצָאָה", english: "Lecture" },
+      { hebrew: "תֹּאַר", english: "Degree / Title" },
+    ],
+  },
+  {
+    level: "turquoise",
+    type: "pack-3",
+    theme: "Technology and media",
+    pairs: [
+      { hebrew: "מַחְשֵׁב", english: "Computer" },
+      { hebrew: "מָסָךְ", english: "Screen" },
+      { hebrew: "תּוֹכְנָה", english: "Software" },
+      { hebrew: "רֶשֶׁת", english: "Network" },
+      { hebrew: "אֲתַר", english: "Website" },
+      { hebrew: "חֲדָשׁוֹת", english: "News" },
+      { hebrew: "עִתּוֹן", english: "Newspaper" },
+      { hebrew: "שִׁדּוּר", english: "Broadcast" },
+      { hebrew: "לְהוֹרִיד", english: "To download" },
+      { hebrew: "סִיסְמָה", english: "Password" },
+    ],
+  },
+  {
+    level: "turquoise",
+    type: "pack-4",
+    theme: "Society and community",
+    pairs: [
+      { hebrew: "חֶבְרָה", english: "Society / Company" },
+      { hebrew: "קְהִלָּה", english: "Community" },
+      { hebrew: "שָׁכֵן", english: "Neighbour" },
+      { hebrew: "הִתְנַדְּבוּת", english: "Volunteering" },
+      { hebrew: "זְכֻיּוֹת", english: "Rights" },
+      { hebrew: "שִׁוְיוֹן", english: "Equality" },
+      { hebrew: "אַחְרָיוּת", english: "Responsibility" },
+      { hebrew: "מָסֹרֶת", english: "Tradition" },
+      { hebrew: "דּוֹר", english: "Generation" },
+      { hebrew: "שִׁתּוּף פְּעֻלָּה", english: "Cooperation" },
+    ],
+  },
+
+  // ── Freedom · Indigo ──────────────────────────────────────────────────────
+  {
+    level: "indigo",
+    type: "pack-1",
+    theme: "Idioms and set expressions",
+    pairs: [
+      { hebrew: "חֲבָל עַל הַזְּמַן", english: "Amazing (lit. 'a waste of time')" },
+      { hebrew: "בְּרֹאשׁ שָׁקֵט", english: "With peace of mind" },
+      { hebrew: "עַל הַפָּנִים", english: "Awful (lit. 'on the face')" },
+      { hebrew: "לָשִׂים לֵב", english: "To pay attention" },
+      { hebrew: "לִשְׁבּוֹר אֶת הָרֹאשׁ", english: "To rack one's brains" },
+      { hebrew: "אֵין מַצָּב", english: "No way" },
+      { hebrew: "בָּרוּךְ הַבָּא", english: "Welcome" },
+      { hebrew: "עַיִן טוֹבָה", english: "A generous spirit" },
+      { hebrew: "לִזְרוֹם", english: "To go with the flow" },
+      { hebrew: "מִלֵּא אֶת הַתַּפְקִיד", english: "To fill the role" },
+    ],
+  },
+  {
+    level: "indigo",
+    type: "pack-2",
+    theme: "Abstract concepts",
+    pairs: [
+      { hebrew: "מַשְׁמָעוּת", english: "Meaning" },
+      { hebrew: "תּוֹדָעָה", english: "Consciousness" },
+      { hebrew: "זֶהוּת", english: "Identity" },
+      { hebrew: "חֵרוּת", english: "Freedom" },
+      { hebrew: "צֶדֶק", english: "Justice" },
+      { hebrew: "אֱמֶת", english: "Truth" },
+      { hebrew: "זִכָּרוֹן", english: "Memory" },
+      { hebrew: "דִּמְיוֹן", english: "Imagination / Resemblance" },
+      { hebrew: "סַבְלָנוּת", english: "Patience" },
+      { hebrew: "גּוֹרָל", english: "Fate" },
+    ],
+  },
+  {
+    level: "indigo",
+    type: "pack-3",
+    theme: "Politics and current affairs",
+    pairs: [
+      { hebrew: "מֶמְשָׁלָה", english: "Government" },
+      { hebrew: "כְּנֶסֶת", english: "Knesset (parliament)" },
+      { hebrew: "בְּחִירוֹת", english: "Elections" },
+      { hebrew: "מְדִינִיּוּת", english: "Policy" },
+      { hebrew: "הַפְגָּנָה", english: "Protest" },
+      { hebrew: "חֹק", english: "Law" },
+      { hebrew: "שַׂר", english: "Minister" },
+      { hebrew: "אֶזְרָח", english: "Citizen" },
+      { hebrew: "רֹב", english: "Majority" },
+      { hebrew: "מַשָּׂא וּמַתָּן", english: "Negotiation" },
+    ],
+  },
+  {
+    level: "indigo",
+    type: "pack-4",
+    theme: "Arts and culture",
+    pairs: [
+      { hebrew: "אָמָּנוּת", english: "Art" },
+      { hebrew: "תַּעֲרוּכָה", english: "Exhibition" },
+      { hebrew: "צִיּוּר", english: "Painting" },
+      { hebrew: "פֶּסֶל", english: "Sculpture" },
+      { hebrew: "הַצָּגָה", english: "Play / Show" },
+      { hebrew: "בַּמַּאי", english: "Director" },
+      { hebrew: "שִׁירָה", english: "Poetry" },
+      { hebrew: "סוֹפֵר", english: "Author" },
+      { hebrew: "יְצִירָה", english: "Creation / Work" },
+      { hebrew: "בִּקֹּרֶת", english: "Critique / Review" },
+    ],
+  },
+  {
+    level: "indigo",
+    type: "pack-5",
+    theme: "Law and bureaucracy",
+    pairs: [
+      { hebrew: "חוֹזֶה", english: "Contract" },
+      { hebrew: "עוֹרֵךְ דִּין", english: "Lawyer" },
+      { hebrew: "בֵּית מִשְׁפָּט", english: "Court" },
+      { hebrew: "תְּבִיעָה", english: "Lawsuit / Claim" },
+      { hebrew: "טֹפֶס", english: "Form" },
+      { hebrew: "אִשּׁוּר", english: "Approval" },
+      { hebrew: "בַּקָּשָׁה", english: "Request / Application" },
+      { hebrew: "תַּקָּנָה", english: "Regulation" },
+      { hebrew: "עִרְעוּר", english: "Appeal" },
+      { hebrew: "חֲתִימָה", english: "Signature" },
+    ],
+  },
+  {
+    level: "indigo",
+    type: "pack-6",
+    theme: "Slang and colloquial speech",
+    pairs: [
+      { hebrew: "סַבַּבָּה", english: "Cool / OK" },
+      { hebrew: "אַחְלָה", english: "Great" },
+      { hebrew: "פַדִּיחָה", english: "Embarrassment" },
+      { hebrew: "בַּלָּגָן", english: "Mess / Chaos" },
+      { hebrew: "דַּוְקָא", english: "Precisely / Actually" },
+      { hebrew: "סְתָם", english: "Just kidding / For no reason" },
+      { hebrew: "וָואלָּה", english: "Really / Wow" },
+      { hebrew: "יַאלְלָה", english: "Come on / Let's go" },
+      { hebrew: "כַּפָּרָה", english: "Sweetheart (term of endearment)" },
+      { hebrew: "מַגְנִיב", english: "Awesome" },
+    ],
+  },
+
+  // ── Freedom · Purple ──────────────────────────────────────────────────────
+  {
+    level: "purple",
+    type: null,
+    theme: "Literary and formal register",
+    pairs: [
+      { hebrew: "אַף עַל פִּי כֵן", english: "Nevertheless" },
+      { hebrew: "לְפִיכָךְ", english: "Therefore" },
+      { hebrew: "בְּטֶרֶם", english: "Before (literary)" },
+      { hebrew: "אָמְנָם", english: "Indeed / Admittedly" },
+      { hebrew: "לְמַעַן", english: "For the sake of" },
+      { hebrew: "נֹכַח", english: "In the face of / Given" },
+      { hebrew: "עַל אַף", english: "Despite" },
+      { hebrew: "לְמַרְבֵּה הַצַּעַר", english: "Regrettably" },
+      { hebrew: "יְתֵרָה מִזֹּאת", english: "Moreover" },
+      { hebrew: "אֵי לְכָךְ", english: "Accordingly" },
+    ],
+  },
+];
