@@ -1,0 +1,93 @@
+// Vocabulary taxonomy: Tier -> Level -> (optional) Type -> Card
+//
+// A "leaf node" — the thing a learner actually studies — is either a Level with
+// no types, or a Level + Type pair. See the README for the full rationale.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  // Pooled connection (PgBouncer). Used by the app at runtime: serverless
+  // functions open many short-lived connections and would otherwise exhaust
+  // Postgres' connection limit.
+  url = env("DATABASE_URL")
+
+  // Direct connection, bypassing the pooler. Migrations need a real session
+  // (advisory locks + DDL), which PgBouncer's transaction mode cannot hold.
+  directUrl = env("DIRECT_URL")
+  provider  = "postgresql"
+}
+
+/// A stage of the learning journey: Foundation, Flow, Freedom.
+model Tier {
+  id       Int    @id @default(autoincrement())
+  /// Stable, URL-safe identifier used by the API — e.g. "foundation".
+  slug     String @unique
+  /// Human-readable name — e.g. "Foundation".
+  name     String
+  /// Short description shown under the tier name.
+  tagline  String
+  /// Display order (1, 2, 3). Explicit so ordering never depends on insertion.
+  position Int    @unique
+
+  levels Level[]
+}
+
+/// A colour-coded level of fluency inside a tier — e.g. "Dark Green".
+model Level {
+  id       Int    @id @default(autoincrement())
+  slug     String @unique
+  name     String
+  /// The level's colour. Stored as data so the UI never hardcodes a colour map
+  /// that could drift out of sync with the taxonomy.
+  colorHex String
+  /// Display order within the tier.
+  position Int
+
+  tierId Int
+  tier   Tier @relation(fields: [tierId], references: [id], onDelete: Cascade)
+
+  types Type[]
+  cards Card[]
+
+  @@unique([tierId, position])
+  @@index([tierId])
+}
+
+/// A content pack: the same mastery level, different words.
+/// Only Dark Green (4), Turquoise (4) and Indigo (6) have these.
+model Type {
+  id       Int    @id @default(autoincrement())
+  /// Unique per level, not globally — every typed level has its own "pack-1".
+  slug     String
+  name     String
+  position Int
+
+  levelId Int
+  level   Level @relation(fields: [levelId], references: [id], onDelete: Cascade)
+
+  cards Card[]
+
+  @@unique([levelId, slug])
+  @@unique([levelId, position])
+}
+
+/// One Hebrew <-> English vocabulary pair.
+model Card {
+  id      Int    @id @default(autoincrement())
+  hebrew  String
+  english String
+
+  /// A card always belongs to a level...
+  levelId Int
+  level   Level @relation(fields: [levelId], references: [id], onDelete: Cascade)
+
+  /// ...and optionally to a type. `null` means the level has no content packs.
+  /// This is what lets every leaf node be queried the same way:
+  /// `where: { levelId, typeId }` — no branching between typed and untyped levels.
+  typeId Int?
+  type   Type? @relation(fields: [typeId], references: [id], onDelete: Cascade)
+
+  @@index([levelId, typeId])
+}
